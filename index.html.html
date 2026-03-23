@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XGrowth — Quero Pacientes Particulares</title>
+
+<!-- ================================================
+  GOOGLE TAG MANAGER — substitua GTM-XXXXXXX pelo seu ID
+================================================ -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+
+<!-- ================================================
+  GOOGLE ANALYTICS GA4 — substitua G-XXXXXXXXXX pelo seu ID
+================================================ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-XXXXXXXXXX');
+</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '939758935366165');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=939758935366165&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;
+  --bg2:#111111;
+  --bg3:#1a1a1a;
+  --border:rgba(255,255,255,0.08);
+  --border-h:rgba(255,255,255,0.22);
+  --text:#ffffff;
+  --text-d:rgba(255,255,255,0.65);
+  --text-m:rgba(255,255,255,0.38);
+  --green:#00c46a;
+  --green-dk:#009f55;
+  --green-bg:rgba(0,196,106,0.1);
+  --green-glow:rgba(0,196,106,0.22);
+  --r:14px;
+  --ease:0.24s cubic-bezier(0.4,0,0.2,1);
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Sora',sans-serif;overflow:hidden}
+
+#progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--green);width:0%;transition:width 0.5s cubic-bezier(0.4,0,0.2,1);z-index:100;box-shadow:0 0 14px var(--green-glow)}
+
+#logo{position:fixed;top:22px;left:28px;z-index:100;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--text-m);text-transform:uppercase}
+#logo span{color:var(--green)}
+
+#step-counter{position:fixed;bottom:34px;left:28px;font-size:12px;color:var(--text-m);z-index:100;font-weight:500;transition:opacity .3s}
+#step-counter b{color:var(--text-d)}
+
+#nav-arrows{position:fixed;bottom:24px;right:28px;display:flex;gap:8px;z-index:100}
+.nav-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--bg2);color:var(--text-m);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:var(--ease)}
+.nav-btn:hover{border-color:var(--border-h);color:var(--text);background:var(--bg3)}
+.nav-btn:disabled{opacity:.2;cursor:not-allowed}
+
+#slides{width:100%;height:100vh;position:relative;overflow:hidden}
+
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:80px 24px;opacity:0;transform:translateY(56px);pointer-events:none;transition:opacity .42s cubic-bezier(0.4,0,0.2,1),transform .42s cubic-bezier(0.4,0,0.2,1)}
+.slide.active{opacity:1;transform:translateY(0);pointer-events:all}
+.slide.exit-up{opacity:0;transform:translateY(-56px);pointer-events:none}
+
+.slide-inner{width:100%;max-width:600px}
+
+.step-label{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.step-label::before{content:'';display:inline-block;width:18px;height:2px;background:var(--green);border-radius:2px}
+
+.question{font-size:clamp(22px,4vw,34px);font-weight:700;line-height:1.25;color:var(--text);margin-bottom:8px}
+.question-sub{font-size:14px;color:var(--text-m);margin-bottom:32px;line-height:1.6}
+
+.input-wrap{position:relative;margin-bottom:20px}
+.form-input{width:100%;background:transparent;border:none;border-bottom:2px solid var(--border);color:var(--text);font-family:'Sora',sans-serif;font-size:20px;font-weight:500;padding:12px 0;outline:none;transition:border-color var(--ease);caret-color:var(--green)}
+.form-input::placeholder{color:var(--text-m);font-weight:400}
+.form-input:focus{border-bottom-color:transparent}
+.input-line{position:absolute;bottom:0;left:0;height:2px;width:0%;background:var(--green);transition:width .32s cubic-bezier(0.4,0,0.2,1);box-shadow:0 0 8px var(--green-glow)}
+.form-input:focus~.input-line{width:100%}
+
+.error-msg{font-size:12px;color:#ff5a5a;margin-top:6px;display:none;font-weight:600;letter-spacing:.02em}
+.error-msg.show{display:block}
+
+.choices{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.choice{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:var(--r);border:1.5px solid var(--border);cursor:pointer;transition:var(--ease);background:var(--bg2);user-select:none}
+.choice:hover{border-color:var(--border-h);background:var(--bg3);transform:translateX(3px)}
+.choice.selected{border-color:var(--green);background:var(--green-bg)}
+.choice-key{width:28px;height:28px;border-radius:7px;border:1.5px solid rgba(255,255,255,0.15);background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text-m);flex-shrink:0;transition:var(--ease);letter-spacing:.04em}
+.choice.selected .choice-key{background:var(--green);border-color:var(--green);color:#000}
+.choice-text{font-size:14px;font-weight:500;color:var(--text-d);line-height:1.4}
+.choice.selected .choice-text{color:var(--text)}
+.choice-hint{font-size:11px;color:var(--text-m);margin-top:4px}
+
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#000;font-family:'Sora',sans-serif;font-size:15px;font-weight:700;padding:14px 28px;border-radius:50px;border:none;cursor:pointer;transition:var(--ease);letter-spacing:.02em}
+.btn-primary:hover{background:var(--green-dk);transform:translateY(-2px);box-shadow:0 8px 28px var(--green-glow)}
+.btn-primary:active{transform:translateY(0)}
+.btn-arrow{font-size:17px;transition:transform var(--ease)}
+.btn-primary:hover .btn-arrow{transform:translateX(4px)}
+
+.btn-ok{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#000;font-family:'Sora',sans-serif;font-size:14px;font-weight:700;padding:11px 22px;border-radius:50px;border:none;cursor:pointer;transition:var(--ease);margin-top:4px}
+.btn-ok:hover{background:var(--green-dk);transform:translateY(-2px);box-shadow:0 6px 20px var(--green-glow)}
+.hint-small{font-size:11px;font-weight:400;color:rgba(0,0,0,0.55);margin-left:4px}
+
+.press-enter{margin-top:12px;font-size:12px;color:var(--text-m)}
+.press-enter kbd{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-family:'Sora',sans-serif;font-size:11px;color:var(--text-d)}
+
+/* Welcome */
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--green-bg);border:1px solid rgba(0,196,106,0.25);border-radius:50px;padding:5px 14px;font-size:11px;font-weight:700;color:var(--green);margin-bottom:26px;letter-spacing:.08em;text-transform:uppercase}
+.badge::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 6px var(--green);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 6px var(--green)}50%{opacity:.5;box-shadow:0 0 14px var(--green)}}
+.welcome-title{font-size:clamp(26px,5vw,44px);font-weight:700;line-height:1.2;margin-bottom:18px}
+.welcome-title em{font-style:normal;color:var(--green)}
+.welcome-body{font-size:15px;color:var(--text-d);line-height:1.7;margin-bottom:10px}
+.welcome-body strong{color:var(--text)}
+.welcome-note{font-size:13px;color:var(--text-m);margin-bottom:34px;line-height:1.6}
+.welcome-note strong{color:var(--text-d)}
+.welcome-highlight{background:var(--green-bg);border:1.5px solid rgba(0,196,106,0.35);border-radius:12px;padding:18px 22px;margin:18px 0 22px;font-size:clamp(17px,3vw,22px);font-weight:700;color:var(--text);line-height:1.35}
+.welcome-cta-label{font-size:clamp(15px,2.5vw,18px);color:var(--text-d);margin-bottom:20px;line-height:1.6}
+.btn-xl{font-size:clamp(15px,2.5vw,19px);padding:17px 36px;border-radius:50px}
+.welcome-timer{margin-top:14px;font-size:14px;color:var(--text-m);letter-spacing:.02em}
+
+/* End slides */
+.end-icon{font-size:48px;margin-bottom:20px;display:block}
+.end-title{font-size:clamp(22px,4vw,36px);font-weight:700;line-height:1.25;margin-bottom:14px}
+.end-body{font-size:15px;color:var(--text-d);line-height:1.75;margin-bottom:28px}
+.end-body strong{color:var(--text)}
+.whatsapp-btn{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#000;font-family:'Sora',sans-serif;font-size:15px;font-weight:700;padding:14px 28px;border-radius:50px;border:none;cursor:pointer;text-decoration:none;transition:var(--ease)}
+.whatsapp-btn:hover{background:#1cb955;transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+
+@media(max-height:600px){.choices{gap:6px}.choice{padding:11px 14px}.question{font-size:20px}}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div id="progress-bar"></div>
+<div id="logo">X<span>Growth</span></div>
+<div id="step-counter"><b id="cur-step">1</b> / <b id="tot-steps">6</b></div>
+<div id="nav-arrows">
+  <button class="nav-btn" id="btn-prev" onclick="prevSlide()" disabled>↑</button>
+  <button class="nav-btn" id="btn-next" onclick="nextSlide()">↓</button>
+</div>
+
+<div id="slides">
+
+  <!-- SLIDE 0: BOAS-VINDAS -->
+  <div class="slide active" id="slide-0" data-index="0" data-type="welcome">
+    <div class="slide-inner">
+      <div class="badge">Diagnóstico gratuito</div>
+      <h1 class="welcome-title">Sua agenda <em>NÃO está cheia</em> de pacientes particulares todos os dias?</h1>
+      <p class="welcome-body">Você recebe leads… mas a maioria só pergunta preço, some ou são de convênio?</p>
+      <div class="welcome-highlight">Geramos 40+ agendamentos particulares em poucos dias com um único funil validado.</div>
+      <p class="welcome-cta-label">Antes de tudo, precisamos entender um pouco do momento atual da sua clínica.</p>
+      <button class="btn-primary btn-xl" onclick="nextSlide()">Clique abaixo para começar <span class="btn-arrow">→</span></button>
+      <p class="welcome-timer">⏱ Leva menos de 1 minuto</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 1: NOME -->
+  <div class="slide" id="slide-1" data-index="1" data-type="text" data-field="nome">
+    <div class="slide-inner">
+      <h2 class="question">Qual é o seu nome? <span style="color:var(--green)">*</span></h2>
+      <p class="question-sub">Como podemos te chamar?</p>
+      <div class="input-wrap">
+        <input class="form-input" id="input-nome" type="text" placeholder="Digite seu nome completo..." autocomplete="given-name"/>
+        <div class="input-line"></div>
+      </div>
+      <div class="error-msg" id="err-nome">Por favor, preencha seu nome para continuar.</div>
+      <button class="btn-ok" onclick="nextSlide()">OK ✓ <span class="hint-small">pressione Enter ↵</span></button>
+      <p class="press-enter">ou pressione <kbd>Enter ↵</kbd></p>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: WHATSAPP -->
+  <div class="slide" id="slide-2" data-index="2" data-type="text" data-field="whatsapp">
+    <div class="slide-inner">
+      <h2 class="question" id="q2-title">Qual é o seu WhatsApp? <span style="color:var(--green)">*</span></h2>
+      <p class="question-sub">Usaremos para entrar em contato sobre o diagnóstico.</p>
+      <div class="input-wrap">
+        <input class="form-input" id="input-whatsapp" type="tel" placeholder="(00) 00000-0000" autocomplete="tel"/>
+        <div class="input-line"></div>
+      </div>
+      <div class="error-msg" id="err-whatsapp">Por favor, preencha seu WhatsApp para continuar.</div>
+      <button class="btn-ok" onclick="nextSlide()">OK ✓ <span class="hint-small">pressione Enter ↵</span></button>
+      <p class="press-enter">ou pressione <kbd>Enter ↵</kbd></p>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: EMAIL -->
+  <div class="slide" id="slide-3" data-index="3" data-type="text" data-field="email">
+    <div class="slide-inner">
+      <h2 class="question">Qual é o seu melhor e-mail? <span style="color:var(--green)">*</span></h2>
+      <p class="question-sub">Você receberá os resultados do diagnóstico por aqui.</p>
+      <div class="input-wrap">
+        <input class="form-input" id="input-email" type="email" placeholder="seuemail@exemplo.com" autocomplete="email"/>
+        <div class="input-line"></div>
+      </div>
+      <div class="error-msg" id="err-email">Por favor, preencha um e-mail válido para continuar.</div>
+      <button class="btn-ok" onclick="nextSlide()">OK ✓ <span class="hint-small">pressione Enter ↵</span></button>
+      <p class="press-enter">ou pressione <kbd>Enter ↵</kbd></p>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: INSTAGRAM -->
+  <div class="slide" id="slide-4" data-index="4" data-type="text" data-field="instagram">
+    <div class="slide-inner">
+      <h2 class="question">E o seu Instagram, qual é? <span style="color:var(--green)">*</span></h2>
+      <p class="question-sub">O @ do perfil da clínica ou pessoal.</p>
+      <div class="input-wrap">
+        <input class="form-input" id="input-instagram" type="text" placeholder="@seuperfil"/>
+        <div class="input-line"></div>
+      </div>
+      <div class="error-msg" id="err-instagram">Por favor, preencha seu Instagram para continuar.</div>
+      <button class="btn-ok" onclick="nextSlide()">OK ✓ <span class="hint-small">pressione Enter ↵</span></button>
+      <p class="press-enter">ou pressione <kbd>Enter ↵</kbd></p>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: FATURAMENTO -->
+  <div class="slide" id="slide-5" data-index="5" data-type="choice" data-field="faturamento">
+    <div class="slide-inner">
+      <h2 class="question">Qual o faturamento médio mensal da clínica? <span style="color:var(--green)">*</span></h2>
+      <p class="question-sub">Aproximadamente. Suas informações são 100% confidenciais.</p>
+      <div class="error-msg show" id="err-faturamento" style="display:none;margin-bottom:10px">Selecione uma opção para continuar.</div>
+      <div class="choices" id="choices-faturamento">
+        <div class="choice" data-value="Menos de R$ 30.000" onclick="selectChoice(this,'faturamento')"><span class="choice-key">A</span><span class="choice-text">Menos de R$ 30.000,00</span></div>
+        <div class="choice" data-value="Entre R$ 30.000 e R$ 50.000" onclick="selectChoice(this,'faturamento')"><span class="choice-key">B</span><span class="choice-text">Entre R$ 30.000,00 e R$ 50.000,00</span></div>
+        <div class="choice" data-value="Entre R$ 50.000 e R$ 80.000" onclick="selectChoice(this,'faturamento')"><span class="choice-key">C</span><span class="choice-text">Entre R$ 50.000,00 e R$ 80.000,00</span></div>
+        <div class="choice" data-value="Entre R$ 80.000 e R$ 120.000" onclick="selectChoice(this,'faturamento')"><span class="choice-key">D</span><span class="choice-text">Entre R$ 80.000,00 e R$ 120.000,00</span></div>
+        <div class="choice" data-value="Entre R$ 120.000 e R$ 200.000" onclick="selectChoice(this,'faturamento')"><span class="choice-key">E</span><span class="choice-text">Entre R$ 120.000,00 e R$ 200.000,00</span></div>
+        <div class="choice" data-value="Acima de R$ 200.000" onclick="selectChoice(this,'faturamento')"><span class="choice-key">F</span><span class="choice-text">Acima de R$ 200.000,00</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SLIDE 6: INVESTIMENTO (condicional) -->
+  <div class="slide" id="slide-6" data-index="6" data-type="choice-conditional" data-field="investimento">
+    <div class="slide-inner">
+      <h2 class="question">Está disposto a investir pelo menos R$ 60 por dia em captação de novos pacientes? <span style="color:var(--green)">*</span></h2>
+      <p class="question-sub">Desconsiderando nossa mão de obra.</p>
+      <div class="error-msg" id="err-investimento" style="margin-bottom:10px">Selecione uma opção para continuar.</div>
+      <div class="choices" id="choices-investimento">
+        <div class="choice" data-value="SIM" onclick="selectChoice(this,'investimento')"><span class="choice-key">A</span><span class="choice-text">SIM, ESTOU EM BUSCA DE MAIS PACIENTES PARTICULARES.</span></div>
+        <div class="choice" data-value="NAO" onclick="selectChoice(this,'investimento')"><span class="choice-key">B</span><span class="choice-text">NÃO, JÁ ESTOU SATISFEITO COM MINHA AGENDA ATUAL.</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SLIDE 7: FIM QUALIFICADO (SIM) -->
+  <div class="slide" id="slide-7" data-index="7" data-type="end">
+    <div class="slide-inner" style="text-align:center">
+      <span class="end-icon">🎯</span>
+      <h2 class="end-title">Perfeito, <span id="end-name" style="color:var(--green)"></span>!</h2>
+      <p class="end-body">
+        O próximo passo é agendar uma conversa com nosso time de especialistas.<br><br>
+        <strong>Em breve entraremos em contato por ligação ou no WhatsApp!</strong><br>
+        Fique atento para não perder. 📲
+      </p>
+
+    </div>
+  </div>
+
+  <!-- SLIDE 8: FIM NÃO QUALIFICADO (NÃO) -->
+  <div class="slide" id="slide-8" data-index="8" data-type="end">
+    <div class="slide-inner" style="text-align:center">
+      <span class="end-icon">🤝</span>
+      <h2 class="end-title">Que pena, entendemos que agora não é o seu momento!</h2>
+      <p class="end-body">
+        Mesmo assim estamos dispostos a te ajudar.<br><br>
+        Se quiser uma <strong>consultoria gratuita</strong>, me chama no WhatsApp:
+      </p>
+      <a class="whatsapp-btn" href="https://wa.me/5531971164947" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        (31) 97116-4947
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ================================================
+// GOOGLE SHEETS — cole aqui a URL do seu Apps Script
+// Siga o Passo 3 das Instruções na planilha CRM
+// ================================================
+const SHEET_URL = "COLE_A_URL_AQUI";
+
+async function sendToSheet(payload) {
+  if (!SHEET_URL || SHEET_URL === "COLE_A_URL_AQUI") return;
+  try {
+    await fetch(SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch(e) { console.warn("Sheet:", e); }
+}
+
+let current = 0;
+const answers = {};
+const TOTAL = 6;
+
+function track(name, params) {
+  if (typeof gtag !== 'undefined') gtag('event', name, params || {});
+  if (window.dataLayer) window.dataLayer.push(Object.assign({ event: name }, params || {}));
+  if (typeof fbq !== 'undefined') {
+    if (name === 'form_start') fbq('track', 'ViewContent');
+    if (name === 'form_submit_qualified') fbq('track', 'Lead');
+    if (name === 'form_submit_unqualified') fbq('track', 'Contact');
+    if (name.startsWith('form_step')) fbq('trackCustom', name, params || {});
+  }
+}
+
+function showSlide(n) {
+  const cur = document.querySelector('.slide.active');
+  if (cur) { cur.classList.remove('active'); cur.classList.add('exit-up'); setTimeout(() => cur.classList.remove('exit-up'), 500); }
+  const next = document.getElementById('slide-' + n);
+  if (!next) return;
+  next.classList.add('active');
+  current = n;
+  setTimeout(() => { const inp = next.querySelector('.form-input'); if (inp) inp.focus(); }, 400);
+  updateUI();
+}
+
+function updateUI() {
+  const isEnd = current >= 7;
+  const isWelcome = current === 0;
+  const prog = isEnd ? 100 : isWelcome ? 0 : (current / TOTAL) * 100;
+  document.getElementById('progress-bar').style.width = prog + '%';
+  const counter = document.getElementById('step-counter');
+  counter.style.opacity = (isWelcome || isEnd) ? '0' : '1';
+  if (!isWelcome && !isEnd) {
+    document.getElementById('cur-step').textContent = current;
+    document.getElementById('tot-steps').textContent = TOTAL;
+  }
+  document.getElementById('btn-prev').disabled = current <= 0 || isEnd;
+  document.getElementById('btn-next').style.display = isEnd ? 'none' : 'flex';
+}
+
+function nextSlide() {
+  const slide = document.getElementById('slide-' + current);
+  const type = slide.dataset.type;
+
+  if (type === 'text') {
+    const field = slide.dataset.field;
+    const input = document.getElementById('input-' + field);
+    const err = document.getElementById('err-' + field);
+    const val = input.value.trim();
+    if (!val) { err.classList.add('show'); input.focus(); return; }
+    if (field === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { err.classList.add('show'); input.focus(); return; }
+    err.classList.remove('show');
+    answers[field] = val;
+    if (field === 'nome') {
+      document.getElementById('q2-title').innerHTML = 'Qual é o seu WhatsApp, <span style="color:var(--green)">' + val.split(' ')[0] + '</span>? <span style="color:var(--green)">*</span>';
+    }
+    if (current === 1) track('form_start', {});
+    track('form_step_' + current, { step: current, field: field });
+  }
+
+  if (type === 'choice') {
+    const field = slide.dataset.field;
+    const err = document.getElementById('err-' + field);
+    if (!answers[field]) { err.classList.add('show'); return; }
+    err.classList.remove('show');
+    track('form_step_' + current, { step: current, field: field, value: answers[field] });
+  }
+
+  if (type === 'choice-conditional') {
+    const field = slide.dataset.field;
+    const err = document.getElementById('err-' + field);
+    if (!answers[field]) { err.classList.add('show'); return; }
+    err.classList.remove('show');
+    if (answers[field] === 'SIM') {
+      document.getElementById('end-name').textContent = (answers['nome'] || '').split(' ')[0];
+      track('form_submit_qualified', { nome: answers['nome'], email: answers['email'], whatsapp: answers['whatsapp'], faturamento: answers['faturamento'] });
+      sendToSheet({ type: 'lead', nome: answers['nome'], whatsapp: answers['whatsapp'], email: answers['email'], instagram: answers['instagram'], faturamento: answers['faturamento'], qualificado: 'SIM' });
+      showSlide(7);
+    } else {
+      track('form_submit_unqualified', { nome: answers['nome'] });
+      sendToSheet({ type: 'lead', nome: answers['nome'], whatsapp: answers['whatsapp'], email: answers['email'], instagram: answers['instagram'], faturamento: answers['faturamento'], qualificado: 'NÃO' });
+      showSlide(8);
+    }
+    return;
+  }
+
+  if (type === 'welcome') track('form_open', {});
+  showSlide(current + 1);
+}
+
+function prevSlide() { if (current > 0 && current < 7) showSlide(current - 1); }
+
+function selectChoice(el, field) {
+  el.closest('.choices').querySelectorAll('.choice').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[field] = el.dataset.value;
+  const errEl = document.getElementById('err-' + field);
+  if (errEl) errEl.classList.remove('show');
+  const slide = el.closest('.slide');
+  setTimeout(() => nextSlide(), slide.dataset.type === 'choice-conditional' ? 600 : 480);
+}
+
+document.addEventListener('keydown', function(e) {
+  const slide = document.getElementById('slide-' + current);
+  if (!slide) return;
+  const type = slide.dataset.type;
+
+  if (e.key === 'Enter' && type === 'text') { e.preventDefault(); nextSlide(); return; }
+  if ((e.key === 'ArrowDown') && type === 'welcome') { e.preventDefault(); nextSlide(); return; }
+
+  if (type === 'choice' || type === 'choice-conditional') {
+    const map = { a:0, b:1, c:2, d:3, e:4, f:5 };
+    const k = e.key.toLowerCase();
+    if (k in map) {
+      const choices = slide.querySelectorAll('.choice');
+      if (choices[map[k]]) { e.preventDefault(); selectChoice(choices[map[k]], slide.dataset.field); }
+    }
+  }
+});
+
+// Phone mask
+document.getElementById('input-whatsapp').addEventListener('input', function(e) {
+  let v = e.target.value.replace(/\D/g,'').slice(0,11);
+  if (v.length > 6) v = '(' + v.slice(0,2) + ') ' + v.slice(2,7) + '-' + v.slice(7);
+  else if (v.length > 2) v = '(' + v.slice(0,2) + ') ' + v.slice(2);
+  else if (v.length) v = '(' + v;
+  e.target.value = v;
+});
+
+updateUI();
+track('page_view_form', {});
+sendToSheet({ type: 'abertura' });
+</script>
+</body>
+</html>
